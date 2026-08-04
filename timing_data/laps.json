@@ -1,0 +1,1726 @@
+{
+  "data": [
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T14:32:28.767+02:00",
+      "lapNumber": 1,
+      "time": 148.767,
+      "isInLap": false,
+      "isOutLap": true,
+      "isFlyingLap": false,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:30:47.575+02:00",
+          "sectorNumber": 1,
+          "time": 47.575,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:31:31.479+02:00",
+          "sectorNumber": 2,
+          "time": 43.904,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:32:28.767+02:00",
+          "sectorNumber": 3,
+          "time": 57.288,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "8",
+      "driverName": "Constructor AI",
+      "timestamp": "2026-07-26T14:33:11.453+02:00",
+      "lapNumber": 1,
+      "time": 191.453,
+      "isInLap": false,
+      "isOutLap": true,
+      "isFlyingLap": false,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:31:18.639+02:00",
+          "sectorNumber": 1,
+          "time": 78.639,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:32:08.393+02:00",
+          "sectorNumber": 2,
+          "time": 49.754,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:33:11.453+02:00",
+          "sectorNumber": 3,
+          "time": 63.06,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T14:34:21.472+02:00",
+      "lapNumber": 2,
+      "time": 112.705,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:32:52.614+02:00",
+          "sectorNumber": 1,
+          "time": 23.847,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:33:28.968+02:00",
+          "sectorNumber": 2,
+          "time": 36.354,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:34:21.472+02:00",
+          "sectorNumber": 3,
+          "time": 52.504,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "8",
+      "driverName": "Constructor AI",
+      "timestamp": "2026-07-26T14:35:10.038+02:00",
+      "lapNumber": 2,
+      "time": 118.585,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:33:38.19+02:00",
+          "sectorNumber": 1,
+          "time": 26.737,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:34:15.547+02:00",
+          "sectorNumber": 2,
+          "time": 37.357,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:35:10.038+02:00",
+          "sectorNumber": 3,
+          "time": 54.491,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T14:36:11.132+02:00",
+      "lapNumber": 3,
+      "time": 109.66,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:34:44.477+02:00",
+          "sectorNumber": 1,
+          "time": 23.005,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:35:19.742+02:00",
+          "sectorNumber": 2,
+          "time": 35.265,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:36:11.132+02:00",
+          "sectorNumber": 3,
+          "time": 51.39,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "8",
+      "driverName": "Constructor AI",
+      "timestamp": "2026-07-26T14:37:05.415+02:00",
+      "lapNumber": 3,
+      "time": 115.377,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:35:33.87+02:00",
+          "sectorNumber": 1,
+          "time": 23.832,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:36:11.112+02:00",
+          "sectorNumber": 2,
+          "time": 37.242,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:37:05.415+02:00",
+          "sectorNumber": 3,
+          "time": 54.303,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T14:37:58.953+02:00",
+      "lapNumber": 4,
+      "time": 107.821,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:36:33.861+02:00",
+          "sectorNumber": 1,
+          "time": 22.729,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:37:08.43+02:00",
+          "sectorNumber": 2,
+          "time": 34.569,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:37:58.953+02:00",
+          "sectorNumber": 3,
+          "time": 50.523,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "8",
+      "driverName": "Constructor AI",
+      "timestamp": "2026-07-26T14:39:00.439+02:00",
+      "lapNumber": 4,
+      "time": 115.024,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:37:29.179+02:00",
+          "sectorNumber": 1,
+          "time": 23.764,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:38:06.294+02:00",
+          "sectorNumber": 2,
+          "time": 37.115,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:39:00.439+02:00",
+          "sectorNumber": 3,
+          "time": 54.145,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T14:39:46.007+02:00",
+      "lapNumber": 5,
+      "time": 107.054,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:38:21.504+02:00",
+          "sectorNumber": 1,
+          "time": 22.551,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:38:55.692+02:00",
+          "sectorNumber": 2,
+          "time": 34.188,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:39:46.007+02:00",
+          "sectorNumber": 3,
+          "time": 50.315,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "8",
+      "driverName": "Constructor AI",
+      "timestamp": "2026-07-26T14:40:55.028+02:00",
+      "lapNumber": 5,
+      "time": 114.589,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:39:24.042+02:00",
+          "sectorNumber": 1,
+          "time": 23.603,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:40:00.971+02:00",
+          "sectorNumber": 2,
+          "time": 36.929,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:40:55.028+02:00",
+          "sectorNumber": 3,
+          "time": 54.057,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T14:41:32.308+02:00",
+      "lapNumber": 6,
+      "time": 106.301,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:40:08.559+02:00",
+          "sectorNumber": 1,
+          "time": 22.552,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:40:42.467+02:00",
+          "sectorNumber": 2,
+          "time": 33.908,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:41:32.308+02:00",
+          "sectorNumber": 3,
+          "time": 49.841,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "8",
+      "driverName": "Constructor AI",
+      "timestamp": "2026-07-26T14:42:47.65+02:00",
+      "lapNumber": 6,
+      "time": 112.622,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:41:18.243+02:00",
+          "sectorNumber": 1,
+          "time": 23.215,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:41:54.423+02:00",
+          "sectorNumber": 2,
+          "time": 36.18,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:42:47.65+02:00",
+          "sectorNumber": 3,
+          "time": 53.227,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T14:43:18.043+02:00",
+      "lapNumber": 7,
+      "time": 105.735,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": true,
+      "isBestOverall": true,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:41:54.739+02:00",
+          "sectorNumber": 1,
+          "time": 22.431,
+          "speed": null,
+          "isBestPersonal": true,
+          "isBestOverall": true,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:42:28.543+02:00",
+          "sectorNumber": 2,
+          "time": 33.804,
+          "speed": null,
+          "isBestPersonal": true,
+          "isBestOverall": true,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:43:18.043+02:00",
+          "sectorNumber": 3,
+          "time": 49.5,
+          "speed": null,
+          "isBestPersonal": true,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "8",
+      "driverName": "Constructor AI",
+      "timestamp": "2026-07-26T14:44:39.919+02:00",
+      "lapNumber": 7,
+      "time": 112.269,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": true,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:43:10.848+02:00",
+          "sectorNumber": 1,
+          "time": 23.198,
+          "speed": null,
+          "isBestPersonal": true,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:43:47.04+02:00",
+          "sectorNumber": 2,
+          "time": 36.192,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:44:39.919+02:00",
+          "sectorNumber": 3,
+          "time": 52.879,
+          "speed": null,
+          "isBestPersonal": true,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T14:45:07.807+02:00",
+      "lapNumber": 8,
+      "time": 109.764,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:43:40.483+02:00",
+          "sectorNumber": 1,
+          "time": 22.44,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:44:15.24+02:00",
+          "sectorNumber": 2,
+          "time": 34.757,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:45:07.807+02:00",
+          "sectorNumber": 3,
+          "time": 52.567,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "6",
+      "driverName": "GIANNA",
+      "timestamp": "2026-07-26T15:01:33.077+02:00",
+      "lapNumber": 1,
+      "time": 1893.077,
+      "isInLap": false,
+      "isOutLap": true,
+      "isFlyingLap": false,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:59:20.619+02:00",
+          "sectorNumber": 1,
+          "time": 1760.619,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:00:14.732+02:00",
+          "sectorNumber": 2,
+          "time": 54.113,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:01:33.077+02:00",
+          "sectorNumber": 3,
+          "time": 78.345,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "6",
+      "driverName": "GIANNA",
+      "timestamp": "2026-07-26T15:03:46.566+02:00",
+      "lapNumber": 2,
+      "time": 133.489,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:02:09.386+02:00",
+          "sectorNumber": 1,
+          "time": 36.309,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:02:53.548+02:00",
+          "sectorNumber": 2,
+          "time": 44.162,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:03:46.566+02:00",
+          "sectorNumber": 3,
+          "time": 53.018,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "6",
+      "driverName": "GIANNA",
+      "timestamp": "2026-07-26T15:05:36.55+02:00",
+      "lapNumber": 3,
+      "time": 109.984,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": true,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:04:09.463+02:00",
+          "sectorNumber": 1,
+          "time": 22.897,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:04:45.525+02:00",
+          "sectorNumber": 2,
+          "time": 36.062,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:05:36.55+02:00",
+          "sectorNumber": 3,
+          "time": 51.025,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "3",
+      "driverName": "SPARKZ",
+      "timestamp": "2026-07-26T15:08:08.629+02:00",
+      "lapNumber": 1,
+      "time": 2288.629,
+      "isInLap": false,
+      "isOutLap": true,
+      "isFlyingLap": false,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:05:50.065+02:00",
+          "sectorNumber": 1,
+          "time": 2150.065,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:07:08.286+02:00",
+          "sectorNumber": 2,
+          "time": 78.221,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:08:08.629+02:00",
+          "sectorNumber": 3,
+          "time": 60.343,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "6",
+      "driverName": "GIANNA",
+      "timestamp": "2026-07-26T15:09:02.592+02:00",
+      "lapNumber": 4,
+      "time": 206.042,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:06:03.981+02:00",
+          "sectorNumber": 1,
+          "time": 27.431,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:07:28.298+02:00",
+          "sectorNumber": 2,
+          "time": 84.317,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:09:02.592+02:00",
+          "sectorNumber": 3,
+          "time": 94.294,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "3",
+      "driverName": "SPARKZ",
+      "timestamp": "2026-07-26T15:10:01.542+02:00",
+      "lapNumber": 2,
+      "time": 112.913,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": true,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:08:32.885+02:00",
+          "sectorNumber": 1,
+          "time": 24.256,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:09:09.352+02:00",
+          "sectorNumber": 2,
+          "time": 36.467,
+          "speed": null,
+          "isBestPersonal": true,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:10:01.542+02:00",
+          "sectorNumber": 3,
+          "time": 52.19,
+          "speed": null,
+          "isBestPersonal": true,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "6",
+      "driverName": "GIANNA",
+      "timestamp": "2026-07-26T15:10:59.039+02:00",
+      "lapNumber": 5,
+      "time": 116.447,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:09:25.107+02:00",
+          "sectorNumber": 1,
+          "time": 22.515,
+          "speed": null,
+          "isBestPersonal": true,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:10:09.662+02:00",
+          "sectorNumber": 2,
+          "time": 44.555,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:10:59.039+02:00",
+          "sectorNumber": 3,
+          "time": 49.377,
+          "speed": null,
+          "isBestPersonal": true,
+          "isBestOverall": true,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T15:24:31.939+02:00",
+      "lapNumber": 9,
+      "time": 2364.132,
+      "isInLap": true,
+      "isOutLap": false,
+      "isFlyingLap": false,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:45:34.072+02:00",
+          "sectorNumber": 1,
+          "time": 26.265,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:47:18.377+02:00",
+          "sectorNumber": 2,
+          "time": 104.305,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:24:31.939+02:00",
+          "sectorNumber": 3,
+          "time": 2233.562,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T15:28:08.5+02:00",
+      "lapNumber": 10,
+      "time": 216.561,
+      "isInLap": false,
+      "isOutLap": true,
+      "isFlyingLap": false,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:25:27.934+02:00",
+          "sectorNumber": 1,
+          "time": 55.995,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:26:32.258+02:00",
+          "sectorNumber": 2,
+          "time": 64.324,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:28:08.5+02:00",
+          "sectorNumber": 3,
+          "time": 96.242,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "5",
+      "driverName": "EVA",
+      "timestamp": "2026-07-26T15:28:12.612+02:00",
+      "lapNumber": 1,
+      "time": 3492.612,
+      "isInLap": false,
+      "isOutLap": true,
+      "isFlyingLap": false,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:25:36.648+02:00",
+          "sectorNumber": 1,
+          "time": 3336.648,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:26:33.745+02:00",
+          "sectorNumber": 2,
+          "time": 57.097,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:28:12.612+02:00",
+          "sectorNumber": 3,
+          "time": 98.867,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T15:31:31.141+02:00",
+      "lapNumber": 11,
+      "time": 202.641,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:28:57.163+02:00",
+          "sectorNumber": 1,
+          "time": 48.663,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:29:58.224+02:00",
+          "sectorNumber": 2,
+          "time": 61.061,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:31:31.141+02:00",
+          "sectorNumber": 3,
+          "time": 92.917,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "5",
+      "driverName": "EVA",
+      "timestamp": "2026-07-26T15:31:33.02+02:00",
+      "lapNumber": 2,
+      "time": 200.408,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:29:02.52+02:00",
+          "sectorNumber": 1,
+          "time": 49.908,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:29:59.786+02:00",
+          "sectorNumber": 2,
+          "time": 57.266,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:31:33.02+02:00",
+          "sectorNumber": 3,
+          "time": 93.234,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T15:34:50.907+02:00",
+      "lapNumber": 12,
+      "time": 199.766,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:32:20.481+02:00",
+          "sectorNumber": 1,
+          "time": 49.34,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:33:24.021+02:00",
+          "sectorNumber": 2,
+          "time": 63.54,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:34:50.907+02:00",
+          "sectorNumber": 3,
+          "time": 86.886,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "5",
+      "driverName": "EVA",
+      "timestamp": "2026-07-26T15:34:54.332+02:00",
+      "lapNumber": 3,
+      "time": 201.312,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:32:21.989+02:00",
+          "sectorNumber": 1,
+          "time": 48.969,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:33:26.864+02:00",
+          "sectorNumber": 2,
+          "time": 64.875,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:34:54.332+02:00",
+          "sectorNumber": 3,
+          "time": 87.468,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T15:38:21.062+02:00",
+      "lapNumber": 13,
+      "time": 210.155,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:36:15.481+02:00",
+          "sectorNumber": 1,
+          "time": 84.574,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:37:02.167+02:00",
+          "sectorNumber": 2,
+          "time": 46.686,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:38:21.062+02:00",
+          "sectorNumber": 3,
+          "time": 78.895,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "5",
+      "driverName": "EVA",
+      "timestamp": "2026-07-26T15:38:22.803+02:00",
+      "lapNumber": 4,
+      "time": 208.471,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:36:20.811+02:00",
+          "sectorNumber": 1,
+          "time": 86.479,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:37:09.028+02:00",
+          "sectorNumber": 2,
+          "time": 48.217,
+          "speed": null,
+          "isBestPersonal": true,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:38:22.803+02:00",
+          "sectorNumber": 3,
+          "time": 73.775,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "5",
+      "driverName": "EVA",
+      "timestamp": "2026-07-26T15:41:22.424+02:00",
+      "lapNumber": 5,
+      "time": 179.621,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": true,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:39:18.028+02:00",
+          "sectorNumber": 1,
+          "time": 55.225,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:40:10.29+02:00",
+          "sectorNumber": 2,
+          "time": 52.262,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:41:22.424+02:00",
+          "sectorNumber": 3,
+          "time": 72.134,
+          "speed": null,
+          "isBestPersonal": true,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T15:41:23.259+02:00",
+      "lapNumber": 14,
+      "time": 182.197,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:39:20.192+02:00",
+          "sectorNumber": 1,
+          "time": 59.13,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:40:13.702+02:00",
+          "sectorNumber": 2,
+          "time": 53.51,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:41:23.259+02:00",
+          "sectorNumber": 3,
+          "time": 69.557,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "8",
+      "driverName": "Constructor AI",
+      "timestamp": "2026-07-26T15:54:47.572+02:00",
+      "lapNumber": 8,
+      "time": 4207.653,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": true,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T14:45:03.129+02:00",
+          "sectorNumber": 1,
+          "time": 23.21,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T14:45:39.28+02:00",
+          "sectorNumber": 2,
+          "time": 36.151,
+          "speed": null,
+          "isBestPersonal": true,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:54:47.572+02:00",
+          "sectorNumber": 3,
+          "time": 4148.292,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": true
+        }
+      ]
+    },
+    {
+      "carNumber": "8",
+      "driverName": "Constructor AI",
+      "timestamp": "2026-07-26T15:57:53.406+02:00",
+      "lapNumber": 9,
+      "time": 185.834,
+      "isInLap": false,
+      "isOutLap": true,
+      "isFlyingLap": false,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:56:01.783+02:00",
+          "sectorNumber": 1,
+          "time": 74.211,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:56:48.499+02:00",
+          "sectorNumber": 2,
+          "time": 46.716,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:57:53.406+02:00",
+          "sectorNumber": 3,
+          "time": 64.907,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "8",
+      "driverName": "Constructor AI",
+      "timestamp": "2026-07-26T16:00:48.478+02:00",
+      "lapNumber": 10,
+      "time": 175.072,
+      "isInLap": false,
+      "isOutLap": false,
+      "isFlyingLap": true,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:58:21.734+02:00",
+          "sectorNumber": 1,
+          "time": 28.328,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:59:02.384+02:00",
+          "sectorNumber": 2,
+          "time": 40.65,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T16:00:48.478+02:00",
+          "sectorNumber": 3,
+          "time": 106.094,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "6",
+      "driverName": "GIANNA",
+      "timestamp": "2026-07-26T16:30:24.749+02:00",
+      "lapNumber": 6,
+      "time": 4765.71,
+      "isInLap": true,
+      "isOutLap": false,
+      "isFlyingLap": false,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:12:52.195+02:00",
+          "sectorNumber": 1,
+          "time": 113.156,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:13:28.213+02:00",
+          "sectorNumber": 2,
+          "time": 36.018,
+          "speed": null,
+          "isBestPersonal": true,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T16:30:24.749+02:00",
+          "sectorNumber": 3,
+          "time": 4616.536,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "5",
+      "driverName": "EVA",
+      "timestamp": "2026-07-26T16:30:51.394+02:00",
+      "lapNumber": 6,
+      "time": 2968.97,
+      "isInLap": true,
+      "isOutLap": false,
+      "isFlyingLap": false,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:41:58.082+02:00",
+          "sectorNumber": 1,
+          "time": 35.658,
+          "speed": null,
+          "isBestPersonal": true,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:42:47.09+02:00",
+          "sectorNumber": 2,
+          "time": 49.008,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T16:30:51.394+02:00",
+          "sectorNumber": 3,
+          "time": 2884.304,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "33",
+      "driverName": "HAILEY",
+      "timestamp": "2026-07-26T17:09:09.447+02:00",
+      "lapNumber": 15,
+      "time": 5266.188,
+      "isInLap": true,
+      "isOutLap": false,
+      "isFlyingLap": false,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T15:41:59.429+02:00",
+          "sectorNumber": 1,
+          "time": 36.17,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T15:42:48.862+02:00",
+          "sectorNumber": 2,
+          "time": 49.433,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T17:09:09.447+02:00",
+          "sectorNumber": 3,
+          "time": 5180.585,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "8",
+      "driverName": "Constructor AI",
+      "timestamp": "2026-07-26T17:22:40.639+02:00",
+      "lapNumber": 11,
+      "time": 4912.161,
+      "isInLap": true,
+      "isOutLap": false,
+      "isFlyingLap": false,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T16:01:27.381+02:00",
+          "sectorNumber": 1,
+          "time": 38.903,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T16:02:17.617+02:00",
+          "sectorNumber": 2,
+          "time": 50.236,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T17:22:40.639+02:00",
+          "sectorNumber": 3,
+          "time": 4823.022,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    },
+    {
+      "carNumber": "6",
+      "driverName": "GIANNA",
+      "timestamp": "2026-07-26T17:30:08.804+02:00",
+      "lapNumber": 7,
+      "time": 3584.055,
+      "isInLap": true,
+      "isOutLap": true,
+      "isFlyingLap": false,
+      "isBestPersonal": false,
+      "isBestOverall": false,
+      "isDisallowed": false,
+      "sectors": [
+        {
+          "timestamp": "2026-07-26T16:32:25.371+02:00",
+          "sectorNumber": 1,
+          "time": 120.622,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T16:34:04.225+02:00",
+          "sectorNumber": 2,
+          "time": 98.854,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        },
+        {
+          "timestamp": "2026-07-26T17:30:08.804+02:00",
+          "sectorNumber": 3,
+          "time": 3364.579,
+          "speed": null,
+          "isBestPersonal": false,
+          "isBestOverall": false,
+          "isDisallowed": false
+        }
+      ]
+    }
+  ]
+}

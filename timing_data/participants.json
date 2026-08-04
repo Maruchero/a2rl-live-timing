@@ -1,0 +1,69 @@
+{
+  "data": [
+    {
+      "tla": "SPA",
+      "name": "SPARKZ",
+      "carNumber": "3",
+      "team": "Kinetiz",
+      "class": null,
+      "drivers": [
+        {
+          "name": "SPARKZ",
+          "license": ""
+        }
+      ]
+    },
+    {
+      "tla": "HAI",
+      "name": "HAILEY",
+      "carNumber": "33",
+      "team": "TUM",
+      "class": null,
+      "drivers": [
+        {
+          "name": "HAILEY",
+          "license": ""
+        }
+      ]
+    },
+    {
+      "tla": "EVA",
+      "name": "EVA",
+      "carNumber": "5",
+      "team": "PoliMOVE",
+      "class": null,
+      "drivers": [
+        {
+          "name": "EVA",
+          "license": ""
+        }
+      ]
+    },
+    {
+      "tla": "GIA",
+      "name": "GIANNA",
+      "carNumber": "6",
+      "team": "Unimore",
+      "class": null,
+      "drivers": [
+        {
+          "name": "GIANNA",
+          "license": ""
+        }
+      ]
+    },
+    {
+      "tla": "Con",
+      "name": "Constructor AI",
+      "carNumber": "8",
+      "team": "Constructor",
+      "class": null,
+      "drivers": [
+        {
+          "name": "Constructor AI",
+          "license": ""
+        }
+      ]
+    }
+  ]
+}
