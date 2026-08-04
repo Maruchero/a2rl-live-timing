@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+/* Basic dark mode toggle config for Tailwind v4 */
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-racing-green: #39FF14;
+  --color-racing-purple: #B200FF;
+  --color-racing-dark: #0f1115;
+  --color-racing-darker: #0a0b0e;
+}
+
+body {
+  @apply bg-white text-black dark:bg-racing-dark dark:text-white transition-colors duration-300;
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
