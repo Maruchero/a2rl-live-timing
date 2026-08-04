@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  webapp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app
+    ports:
+      - "5173:5173"
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    # This command allows the container to stay alive before the project is scaffolded,
+    # and automatically starts the dev server once package.json is present.
+    command: >
+      sh -c "
+        if [ -f package.json ]; then
+          npm install && npm run dev -- --host
+        else
+          echo 'Project not initialized. Waiting...'
+          sleep infinity
+        fi
+      "
