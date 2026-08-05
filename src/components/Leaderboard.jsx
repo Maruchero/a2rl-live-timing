@@ -13,32 +13,42 @@ export function Leaderboard({ participants, laps }) {
     // Find best lap
     const bestLap = driverLaps.find(l => l.isBestPersonal);
 
+    const s1 = latestLap?.sectors?.find(s => s.sectorNumber === 1);
+    const s2 = latestLap?.sectors?.find(s => s.sectorNumber === 2);
+    const s3 = latestLap?.sectors?.find(s => s.sectorNumber === 3);
+
     return {
       ...p,
       lapsCompleted: driverLaps.length,
       latestTime: latestLap ? latestLap.time : null,
       bestTime: bestLap ? bestLap.time : (latestLap ? latestLap.time : null),
       isOverallBest: bestLap ? bestLap.isBestOverall : false,
+      isPersonalBest: bestLap ? bestLap.isBestPersonal : false,
+      s1, s2, s3,
       driverName: p.drivers && p.drivers.length > 0 ? p.drivers[0].name : p.name
     };
   });
 
-  // Sort by laps completed (desc) then best time (asc)
+  // Sort by fastest time (bestTime ascending). Put nulls at the end.
   driverStats.sort((a, b) => {
-    if (b.lapsCompleted !== a.lapsCompleted) {
-      return b.lapsCompleted - a.lapsCompleted;
-    }
-    if (a.bestTime && b.bestTime) {
-      return a.bestTime - b.bestTime;
-    }
-    return 0;
+    if (a.bestTime == null && b.bestTime == null) return 0;
+    if (a.bestTime == null) return 1;
+    if (b.bestTime == null) return -1;
+    return a.bestTime - b.bestTime;
   });
 
   function formatTime(totalSeconds) {
     if (totalSeconds == null) return '-';
     const minutes = Math.floor(totalSeconds / 60);
     const seconds = (totalSeconds % 60).toFixed(3);
-    return `${minutes}:${seconds.padStart(6, '0')}`;
+    return minutes > 0 ? `${minutes}:${seconds.padStart(6, '0')}` : seconds;
+  }
+
+  function getF1Color(isOverall, isPersonal, isNull) {
+    if (isNull) return 'text-gray-400 dark:text-gray-600';
+    if (isOverall) return 'text-[#B200FF]'; // Purple for overall best
+    if (isPersonal) return 'text-[#39FF14]'; // Green for personal best
+    return 'text-[#FFD700]'; // Yellow for standard / slower times
   }
 
   if (driverStats.length === 0) {
@@ -50,12 +60,14 @@ export function Leaderboard({ participants, laps }) {
       <table className="w-full text-left border-collapse">
         <thead>
           <tr className="border-b border-gray-200 dark:border-gray-800 text-gray-500 dark:text-gray-400 text-xs uppercase tracking-wider bg-gray-50/50 dark:bg-gray-900/50">
-            <th className="p-4 font-medium w-16 text-center">Pos</th>
-            <th className="p-4 font-medium w-20 text-center">Car</th>
+            <th className="p-4 font-medium w-12 text-center">Pos</th>
+            <th className="p-4 font-medium w-16 text-center">Car</th>
             <th className="p-4 font-medium">Driver / Team</th>
-            <th className="p-4 font-medium w-24 text-center">Laps</th>
-            <th className="p-4 font-medium w-32 text-right">Latest Time</th>
-            <th className="p-4 font-medium w-32 text-right">Best Time</th>
+            <th className="p-4 font-medium w-20 text-center">Laps</th>
+            <th className="p-4 font-medium w-24 text-right">S1</th>
+            <th className="p-4 font-medium w-24 text-right">S2</th>
+            <th className="p-4 font-medium w-24 text-right">S3</th>
+            <th className="p-4 font-medium w-28 text-right">Best Time</th>
           </tr>
         </thead>
         <tbody className="transition-all duration-500">
@@ -64,7 +76,7 @@ export function Leaderboard({ participants, laps }) {
               key={driver.carNumber} 
               className="border-b border-gray-100 dark:border-gray-800/80 hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors duration-300 group"
             >
-              <td className="p-4 font-semibold text-lg text-center text-gray-400 dark:text-gray-600">{index + 1}</td>
+              <td className="p-4 font-semibold text-lg text-center text-gray-400 dark:text-gray-500">{index + 1}</td>
               <td className="p-4 text-center">
                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-md bg-gray-200 dark:bg-gray-800 font-bold text-sm border border-gray-300 dark:border-gray-700 shadow-sm">
                   {driver.carNumber}
@@ -77,10 +89,16 @@ export function Leaderboard({ participants, laps }) {
               <td className="p-4 text-center text-gray-600 dark:text-gray-300 font-medium">
                 {driver.lapsCompleted}
               </td>
-              <td className="p-4 tabular-nums font-mono text-right text-gray-600 dark:text-gray-400">
-                {formatTime(driver.latestTime)}
+              <td className={`p-4 tabular-nums font-mono text-right text-sm font-semibold ${getF1Color(driver.s1?.isBestOverall, driver.s1?.isBestPersonal, !driver.s1?.time)}`}>
+                {driver.s1?.time ? driver.s1.time.toFixed(3) : '-'}
               </td>
-              <td className={`p-4 tabular-nums font-mono font-bold text-right text-lg ${driver.isOverallBest ? 'text-[var(--color-racing-green)]' : (driver.bestTime ? 'text-[var(--color-racing-purple)]' : 'text-gray-400')}`}>
+              <td className={`p-4 tabular-nums font-mono text-right text-sm font-semibold ${getF1Color(driver.s2?.isBestOverall, driver.s2?.isBestPersonal, !driver.s2?.time)}`}>
+                {driver.s2?.time ? driver.s2.time.toFixed(3) : '-'}
+              </td>
+              <td className={`p-4 tabular-nums font-mono text-right text-sm font-semibold ${getF1Color(driver.s3?.isBestOverall, driver.s3?.isBestPersonal, !driver.s3?.time)}`}>
+                {driver.s3?.time ? driver.s3.time.toFixed(3) : '-'}
+              </td>
+              <td className={`p-4 tabular-nums font-mono font-bold text-right text-lg ${getF1Color(driver.isOverallBest, driver.isPersonalBest, !driver.bestTime)}`}>
                 {formatTime(driver.bestTime)}
               </td>
             </tr>
