@@ -117,3 +117,22 @@
 **Method**: `GET`  
 **Description**: *Currently returns HTTP 403 Forbidden for the `a2rl_02` user account.*  
 This endpoint is meant to retrieve gaps (time distance) between cars, but requires different access privileges.
+
+---
+
+## 6. API Discovery & Missing Metadata
+
+Extensive automated scanning was performed to discover endpoints that might return human-readable session metadata (e.g., track name, date, location). 
+
+**The following endpoints were brute-forced and all returned `404 Not Found`**:
+- `/live/sessions`, `/live/sessions/{sid}`, `/live/session`, `/live/session/{sid}`
+- `/live/event`, `/live/events`, `/live/event/{sid}`
+- `/live/info`, `/live/info/{sid}`
+- `/live/schedule`, `/live/track`, `/live/track/{sid}`, `/live/config`
+- `/v1/sessions`
+
+**Documentation Endpoints (also returning `404 Not Found`)**:
+- `/openapi.json`, `/swagger.json`, `/api-docs`, `/docs`, `/redoc`
+- `/swagger-ui.html`, `/swagger-ui/index.html`
+
+**Conclusion**: This specific API server (`ptqtimingapi-a2rl-dev`) appears to be a stripped-down telemetry stream interface. It only returns raw data arrays linked to a numeric `sid`. Any relational metadata describing what these sessions actually are is likely hosted on a separate external API (such as an overarching A2RL scheduling service).
