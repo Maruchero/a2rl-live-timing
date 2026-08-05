@@ -8,7 +8,7 @@ const __dirname = path.dirname(__filename);
 const BASE_URL = "https://ptqtimingapi-a2rl-dev.paceteq.net";
 const AUTH = "Basic " + Buffer.from("a2rl_02:2fJvdtv8PhIB23jbpqgJOHdIWx6e8LkK").toString("base64");
 const HEADERS = { "Accept": "application/json", "Authorization": AUTH };
-const OUTPUT_FILE = path.join(__dirname, "..", "public", "latest_session.json");
+const OUTPUT_FILE = path.join(__dirname, "..", "public", "sessions.json");
 
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
@@ -25,40 +25,48 @@ async function fetchWithRetry(url) {
   return null;
 }
 
-async function findLatestSession() {
-  console.log("[Scanner] Scanning for latest session ID...");
-  let highestValidSid = 2348;
-  let latestTimestamp = "";
+async function findAllSessions() {
+  console.log("[Scanner] Scanning for all valid sessions...");
+  let validSessions = [];
 
-  for (let sid = 2340; sid <= 2405; sid++) {
-    const partData = await fetchWithRetry(`${BASE_URL}/live/participants/${sid}`);
-    if (partData && partData.data && partData.data.length > 0) {
-      const lapsData = await fetchWithRetry(`${BASE_URL}/live/laps/${sid}`);
-      if (lapsData && lapsData.data && lapsData.data.length > 0) {
-        const ts = lapsData.data[0].timestamp || "";
-        if (ts > latestTimestamp) {
-          latestTimestamp = ts;
-          highestValidSid = sid;
+  for (let sid = 2340; sid <= 2450; sid++) {
+    const lapsData = await fetchWithRetry(`${BASE_URL}/live/laps/${sid}`);
+    if (lapsData && lapsData.data && lapsData.data.length > 0) {
+      let minTs = Infinity;
+      let maxTs = 0;
+      for (const lap of lapsData.data) {
+        if (lap.timestamp) {
+           const d = new Date(lap.timestamp).getTime();
+           if (!isNaN(d)) {
+             if (d < minTs) minTs = d;
+             if (d > maxTs) maxTs = d;
+           }
         }
       }
+      
+      if (minTs !== Infinity) {
+        validSessions.push({
+          sid,
+          firstLap: new Date(minTs).toISOString(),
+          lastLap: new Date(maxTs).toISOString()
+        });
+        console.log(`[Scanner] Found session ${sid} (Start: ${new Date(minTs).toISOString()})`);
+      }
     }
-    await sleep(200); // Prevent rate limits
+    await sleep(200);
   }
-  return highestValidSid;
+  return validSessions;
 }
 
 async function main() {
   fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
-  if (!fs.existsSync(OUTPUT_FILE)) {
-    fs.writeFileSync(OUTPUT_FILE, JSON.stringify({ sid: 2348 }));
-  }
 
   while (true) {
-    const sid = await findLatestSession();
-    console.log(`[Scanner] Latest active session found: ${sid}`);
-    fs.writeFileSync(OUTPUT_FILE, JSON.stringify({ sid }));
-    console.log("[Scanner] Written to public/latest_session.json. Sleeping for 30 minutes...");
-    await sleep(3600 * 500); // 30 minutes
+    const sessions = await findAllSessions();
+    console.log(`[Scanner] Total active sessions found: ${sessions.length}`);
+    fs.writeFileSync(OUTPUT_FILE, JSON.stringify(sessions, null, 2));
+    console.log("[Scanner] Written to public/sessions.json. Sleeping for 30 minutes...");
+    await sleep(2600 * 500); // 30 minutes
   }
 }
 

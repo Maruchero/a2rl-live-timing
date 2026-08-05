@@ -4,7 +4,7 @@ import { ThemeToggle } from './components/ThemeToggle';
 import { Leaderboard } from './components/Leaderboard';
 
 function App() {
-  const { session, participants, laps, error, loading } = useLiveTiming();
+  const { session, setSession, availableSessions, participants, laps, error, loading } = useLiveTiming();
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-racing-dark text-black dark:text-white transition-colors duration-300">
@@ -15,11 +15,39 @@ function App() {
             <h1 className="text-3xl font-black italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-orange-500 uppercase">
               A2RL Live Timing
             </h1>
-            {session && (
-              <span className="px-3 py-1 text-xs font-bold rounded-md bg-green-100 text-green-800 dark:bg-[var(--color-racing-green)]/10 dark:text-[var(--color-racing-green)] border border-green-200 dark:border-[var(--color-racing-green)]/20 shadow-[0_0_10px_rgba(57,255,20,0.1)] flex items-center space-x-2">
-                <span className="w-2 h-2 rounded-full bg-green-500 dark:bg-[var(--color-racing-green)] animate-pulse"></span>
-                <span>SESSION: {session}</span>
-              </span>
+            {availableSessions.length > 0 && (
+              <div className="flex items-center space-x-2">
+                <span className="w-2 h-2 rounded-full bg-green-500 dark:bg-[var(--color-racing-green)] animate-pulse shadow-[0_0_8px_rgba(57,255,20,0.8)]"></span>
+                <select 
+                  value={session || ""}
+                  onChange={(e) => setSession(Number(e.target.value))}
+                  className="px-4 py-1.5 text-sm font-bold tracking-tight rounded-md bg-white dark:bg-[#15171e] text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-gray-700 shadow-sm focus:ring-2 focus:ring-[var(--color-racing-green)] focus:border-transparent outline-none cursor-pointer appearance-none pr-8 relative transition-colors"
+                  style={{
+                    backgroundImage: `url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23888%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E")`,
+                    backgroundRepeat: 'no-repeat',
+                    backgroundPosition: 'right .7em top 50%',
+                    backgroundSize: '.65em auto'
+                  }}
+                >
+                  {availableSessions.map(s => {
+                    const start = new Date(s.firstLap);
+                    const end = new Date(s.lastLap);
+                    const dateStr = start.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+                    const startHour = start.getHours();
+                    const endHour = end.getHours();
+                    
+                    let timeOfDay = "Morning";
+                    if (startHour < 12 && endHour >= 13) timeOfDay = "All Day";
+                    else if (startHour >= 12) timeOfDay = "Afternoon";
+                    
+                    return (
+                      <option key={s.sid} value={s.sid}>
+                        {dateStr} • {timeOfDay}
+                      </option>
+                    );
+                  })}
+                </select>
+              </div>
             )}
           </div>
           <ThemeToggle />

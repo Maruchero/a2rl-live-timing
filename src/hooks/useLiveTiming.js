@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 
 export function useLiveTiming() {
   const [session, setSession] = useState(null);
+  const [availableSessions, setAvailableSessions] = useState([]);
   const [participants, setParticipants] = useState([]);
   const [laps, setLaps] = useState([]);
   const [error, setError] = useState(null);
@@ -12,12 +13,13 @@ export function useLiveTiming() {
     let isMounted = true;
     const fetchSession = async () => {
       try {
-        // Fetch from our local python scanner output
-        const res = await fetch('/latest_session.json');
-        if (!res.ok) throw new Error('Failed to fetch session');
+        const res = await fetch('/sessions.json');
+        if (!res.ok) throw new Error('Failed to fetch sessions');
         const data = await res.json();
         if (isMounted) {
-          setSession(data.sid);
+          data.sort((a, b) => new Date(b.firstLap) - new Date(a.firstLap));
+          setAvailableSessions(data);
+          setSession(prev => prev ? prev : (data.length > 0 ? data[0].sid : null));
           setError(null);
         }
       } catch (err) {
@@ -90,5 +92,5 @@ export function useLiveTiming() {
     };
   }, [session]);
 
-  return { session, participants, laps, error, loading };
+  return { session, setSession, availableSessions, participants, laps, error, loading };
 }
