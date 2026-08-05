@@ -43,7 +43,10 @@ function App() {
         ) : (
           <div className="bg-white dark:bg-racing-darker rounded-2xl shadow-xl border border-gray-200 dark:border-gray-800 overflow-hidden ring-1 ring-black/5 dark:ring-white/5">
             <div className="p-6 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center bg-gray-50/50 dark:bg-transparent">
-              <h2 className="text-xl font-bold tracking-tight">Live Leaderboard</h2>
+              <div>
+                <h2 className="text-xl font-bold tracking-tight">Live Leaderboard</h2>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Click on any car row to expand its full lap history.</p>
+              </div>
               <div className="flex space-x-6 text-sm font-medium">
                 <span className="flex items-center text-[var(--color-racing-purple)]">
                   <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-racing-purple)] mr-2 shadow-[0_0_8px_rgba(178,0,255,0.5)]"></span> 
