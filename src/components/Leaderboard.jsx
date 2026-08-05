@@ -24,6 +24,9 @@ export function Leaderboard({ participants, laps }) {
       bestTime: bestLap ? bestLap.time : (latestLap ? latestLap.time : null),
       isOverallBest: bestLap ? bestLap.isBestOverall : false,
       isPersonalBest: bestLap ? bestLap.isBestPersonal : false,
+      isInLap: latestLap ? latestLap.isInLap : false,
+      isOutLap: latestLap ? latestLap.isOutLap : false,
+      isFlyingLap: latestLap ? latestLap.isFlyingLap : false,
       s1, s2, s3,
       driverName: p.drivers && p.drivers.length > 0 ? p.drivers[0].name : p.name
     };
@@ -83,8 +86,12 @@ export function Leaderboard({ participants, laps }) {
                 </span>
               </td>
               <td className="p-4">
-                <div className="font-bold text-gray-900 dark:text-white text-lg tracking-tight">{driver.driverName}</div>
-                <div className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest">{driver.team}</div>
+                <div className="font-bold text-gray-900 dark:text-white text-lg tracking-tight flex items-center space-x-2">
+                  <span>{driver.driverName}</span>
+                  {driver.isInLap && <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400 uppercase border border-red-200 dark:border-red-800">In Lap</span>}
+                  {driver.isOutLap && <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400 uppercase border border-blue-200 dark:border-blue-800">Out Lap</span>}
+                </div>
+                <div className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest mt-0.5">{driver.team}</div>
               </td>
               <td className="p-4 text-center text-gray-600 dark:text-gray-300 font-medium">
                 {driver.lapsCompleted}
