@@ -12,7 +12,8 @@ export function useLiveTiming() {
     let isMounted = true;
     const fetchSession = async () => {
       try {
-        const res = await fetch('/api/live/session-info');
+        // Fetch from our local python scanner output
+        const res = await fetch('/latest_session.json');
         if (!res.ok) throw new Error('Failed to fetch session');
         const data = await res.json();
         if (isMounted) {
