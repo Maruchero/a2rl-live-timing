@@ -8,10 +8,13 @@
   --color-racing-purple: #B200FF;
   --color-racing-dark: #0f1115;
   --color-racing-darker: #0a0b0e;
+  --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
 body {
   @apply bg-white text-black dark:bg-racing-dark dark:text-white transition-colors duration-300;
   margin: 0;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }

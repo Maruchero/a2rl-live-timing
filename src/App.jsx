@@ -12,8 +12,8 @@ function App() {
       <header className="border-b border-gray-200 dark:border-gray-800 sticky top-0 bg-white/80 dark:bg-racing-darker/80 backdrop-blur-xl z-10 shadow-sm dark:shadow-none">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center space-x-6">
-            <h1 className="text-2xl font-black italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-orange-500">
-              A2RL LIVE
+            <h1 className="text-3xl font-black italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-orange-500 uppercase">
+              A2RL Live Timing
             </h1>
             {session && (
               <span className="px-3 py-1 text-xs font-bold rounded-md bg-green-100 text-green-800 dark:bg-[var(--color-racing-green)]/10 dark:text-[var(--color-racing-green)] border border-green-200 dark:border-[var(--color-racing-green)]/20 shadow-[0_0_10px_rgba(57,255,20,0.1)] flex items-center space-x-2">
@@ -44,8 +44,8 @@ function App() {
           <div className="bg-white dark:bg-racing-darker rounded-2xl shadow-xl border border-gray-200 dark:border-gray-800 overflow-hidden ring-1 ring-black/5 dark:ring-white/5">
             <div className="p-6 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center bg-gray-50/50 dark:bg-transparent">
               <div>
-                <h2 className="text-xl font-bold tracking-tight">Live Leaderboard</h2>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Click on any car row to expand its full lap history.</p>
+                <h2 className="text-3xl font-black tracking-tight text-gray-900 dark:text-white uppercase">Live Leaderboard</h2>
+                <p className="text-base text-gray-500 dark:text-gray-400 mt-1 font-medium">Click on any car row to expand its full lap history.</p>
               </div>
               <div className="flex space-x-6 text-sm font-medium">
                 <span className="flex items-center text-[var(--color-racing-purple)]">

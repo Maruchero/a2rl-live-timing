@@ -68,15 +68,15 @@ export function Leaderboard({ participants, laps }) {
     <div className="overflow-x-auto">
       <table className="w-full text-left border-collapse">
         <thead>
-          <tr className="border-b border-gray-200 dark:border-gray-800 text-gray-500 dark:text-gray-400 text-xs uppercase tracking-wider bg-gray-50/50 dark:bg-gray-900/50">
+          <tr className="border-b border-gray-200 dark:border-gray-800 text-gray-500 dark:text-gray-400 text-sm font-bold uppercase tracking-widest bg-gray-50/50 dark:bg-gray-900/50">
             <th className="p-4 font-medium w-12 text-center">Pos</th>
             <th className="p-4 font-medium w-16 text-center">Car</th>
             <th className="p-4 font-medium">Driver / Team</th>
             <th className="p-4 font-medium w-20 text-center">Laps</th>
-            <th className="p-4 font-medium w-24 text-right">S1</th>
-            <th className="p-4 font-medium w-24 text-right">S2</th>
-            <th className="p-4 font-medium w-24 text-right">S3</th>
-            <th className="p-4 font-medium w-28 text-right">Best Time</th>
+            <th className="p-4 px-6 font-medium w-32 text-right">S1</th>
+            <th className="p-4 px-6 font-medium w-32 text-right">S2</th>
+            <th className="p-4 px-6 font-medium w-32 text-right">S3</th>
+            <th className="p-4 px-8 font-medium w-40 text-right">Best Time</th>
           </tr>
         </thead>
         <tbody className="transition-all duration-500">
@@ -87,33 +87,33 @@ export function Leaderboard({ participants, laps }) {
                 className={`cursor-pointer border-b border-gray-100 dark:border-gray-800/80 hover:bg-gray-50 dark:hover:bg-gray-800/60 transition-colors duration-300 group ${expandedCar === driver.carNumber ? 'bg-gray-50 dark:bg-gray-800/40' : ''}`}
                 title="Click to view lap history"
               >
-                <td className="p-4 font-semibold text-lg text-center text-gray-400 dark:text-gray-500">{index + 1}</td>
+                <td className="p-4 font-bold text-xl text-center text-gray-400 dark:text-gray-500">{index + 1}</td>
                 <td className="p-4 text-center">
-                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-md bg-gray-200 dark:bg-gray-800 font-bold text-sm border border-gray-300 dark:border-gray-700 shadow-sm group-hover:scale-105 transition-transform">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-md bg-gray-200 dark:bg-gray-800 font-black text-lg border border-gray-300 dark:border-gray-700 shadow-sm group-hover:scale-105 transition-transform">
                     {driver.carNumber}
                   </span>
                 </td>
-                <td className="p-4">
-                  <div className="font-bold text-gray-900 dark:text-white text-lg tracking-tight flex items-center space-x-2">
+                <td className="p-4 py-5">
+                  <div className="font-bold text-gray-900 dark:text-white text-xl tracking-tight flex items-center space-x-3">
                     <span>{driver.driverName}</span>
-                    {driver.isInLap && <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400 uppercase border border-red-200 dark:border-red-800">In Pit</span>}
-                    {driver.isOutLap && <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400 uppercase border border-blue-200 dark:border-blue-800">Out Lap</span>}
+                    {driver.isInLap && <span className="px-2 py-0.5 rounded text-[11px] font-black bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400 uppercase border border-red-200 dark:border-red-800 shadow-sm">In Pit</span>}
+                    {driver.isOutLap && <span className="px-2 py-0.5 rounded text-[11px] font-black bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400 uppercase border border-blue-200 dark:border-blue-800 shadow-sm">Out Lap</span>}
                   </div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest mt-0.5">{driver.team}</div>
+                  <div className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-widest mt-1">{driver.team}</div>
                 </td>
-                <td className="p-4 text-center text-gray-600 dark:text-gray-300 font-medium">
+                <td className="p-4 text-center text-gray-600 dark:text-gray-300 font-bold text-lg">
                   {driver.lapsCompleted}
                 </td>
-                <td className={`p-4 tabular-nums font-mono text-right text-sm font-semibold ${getF1Color(driver.s1?.isBestOverall, driver.s1?.isBestPersonal, !driver.s1?.time, driver.s1?.isDisallowed)}`}>
+                <td className={`p-4 px-6 tabular-nums font-mono text-right text-lg font-bold ${getF1Color(driver.s1?.isBestOverall, driver.s1?.isBestPersonal, !driver.s1?.time, driver.s1?.isDisallowed)}`}>
                   {driver.s1?.time ? driver.s1.time.toFixed(3) : '-'}
                 </td>
-                <td className={`p-4 tabular-nums font-mono text-right text-sm font-semibold ${getF1Color(driver.s2?.isBestOverall, driver.s2?.isBestPersonal, !driver.s2?.time, driver.s2?.isDisallowed)}`}>
+                <td className={`p-4 px-6 tabular-nums font-mono text-right text-lg font-bold ${getF1Color(driver.s2?.isBestOverall, driver.s2?.isBestPersonal, !driver.s2?.time, driver.s2?.isDisallowed)}`}>
                   {driver.s2?.time ? driver.s2.time.toFixed(3) : '-'}
                 </td>
-                <td className={`p-4 tabular-nums font-mono text-right text-sm font-semibold ${getF1Color(driver.s3?.isBestOverall, driver.s3?.isBestPersonal, !driver.s3?.time, driver.s3?.isDisallowed)}`}>
+                <td className={`p-4 px-6 tabular-nums font-mono text-right text-lg font-bold ${getF1Color(driver.s3?.isBestOverall, driver.s3?.isBestPersonal, !driver.s3?.time, driver.s3?.isDisallowed)}`}>
                   {driver.s3?.time ? driver.s3.time.toFixed(3) : '-'}
                 </td>
-                <td className={`p-4 tabular-nums font-mono font-bold text-right text-lg ${getF1Color(driver.isOverallBest, driver.isPersonalBest, !driver.bestTime, driver.isBestDisallowed)}`}>
+                <td className={`p-4 px-8 tabular-nums font-mono font-bold text-right text-2xl tracking-tighter ${getF1Color(driver.isOverallBest, driver.isPersonalBest, !driver.bestTime, driver.isBestDisallowed)}`}>
                   {formatTime(driver.bestTime)}
                 </td>
               </tr>
@@ -122,19 +122,19 @@ export function Leaderboard({ participants, laps }) {
               {expandedCar === driver.carNumber && (
                 <tr className="bg-gray-100 dark:bg-black/20 border-b border-gray-200 dark:border-gray-800 shadow-inner">
                   <td colSpan="8" className="p-0">
-                    <div className="px-8 py-4 overflow-x-auto">
-                      <div className="flex items-center justify-between mb-3">
-                        <h4 className="text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-widest">Lap History — {driver.driverName}</h4>
+                    <div className="px-8 py-5 overflow-x-auto">
+                      <div className="flex items-center justify-between mb-4">
+                        <h4 className="text-sm font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest">Lap History — {driver.driverName}</h4>
                       </div>
-                      <table className="w-full text-sm text-left">
+                      <table className="w-full text-base text-left">
                         <thead>
-                          <tr className="text-gray-400 dark:text-gray-500 border-b border-gray-200 dark:border-gray-700/50">
-                            <th className="py-2 px-4 font-medium w-16 text-center">Lap</th>
-                            <th className="py-2 px-4 font-medium text-right">Time</th>
-                            <th className="py-2 px-4 font-medium text-right">S1</th>
-                            <th className="py-2 px-4 font-medium text-right">S2</th>
-                            <th className="py-2 px-4 font-medium text-right">S3</th>
-                            <th className="py-2 px-4 font-medium w-32">Status</th>
+                          <tr className="text-gray-400 dark:text-gray-500 border-b border-gray-200 dark:border-gray-700/50 uppercase tracking-wider text-xs font-bold">
+                            <th className="py-2 px-4 w-16 text-center">Lap</th>
+                            <th className="py-2 px-6 text-right w-32">Time</th>
+                            <th className="py-2 px-6 text-right w-32">S1</th>
+                            <th className="py-2 px-6 text-right w-32">S2</th>
+                            <th className="py-2 px-6 text-right w-32">S3</th>
+                            <th className="py-2 px-4 w-32">Status</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -145,30 +145,30 @@ export function Leaderboard({ participants, laps }) {
 
                             return (
                               <tr key={lap.lapNumber} className="border-b border-gray-100 dark:border-gray-800/30 hover:bg-white dark:hover:bg-gray-800/50 transition-colors">
-                                <td className="py-2 px-4 font-mono text-center text-gray-500 dark:text-gray-400">{lap.lapNumber}</td>
-                                <td className={`py-2 px-4 text-right font-mono font-bold ${getF1Color(lap.isBestOverall, lap.isBestPersonal, !lap.time, lap.isDisallowed)}`}>
+                                <td className="py-3 px-4 font-mono font-semibold text-center text-gray-500 dark:text-gray-400">{lap.lapNumber}</td>
+                                <td className={`py-3 px-6 text-right font-mono font-bold text-lg ${getF1Color(lap.isBestOverall, lap.isBestPersonal, !lap.time, lap.isDisallowed)}`}>
                                   {formatTime(lap.time)}
                                 </td>
-                                <td className={`py-2 px-4 text-right font-mono ${getF1Color(l_s1?.isBestOverall, l_s1?.isBestPersonal, !l_s1?.time, l_s1?.isDisallowed)}`}>
+                                <td className={`py-3 px-6 text-right font-mono font-semibold ${getF1Color(l_s1?.isBestOverall, l_s1?.isBestPersonal, !l_s1?.time, l_s1?.isDisallowed)}`}>
                                   {l_s1?.time ? l_s1.time.toFixed(3) : '-'}
                                 </td>
-                                <td className={`py-2 px-4 text-right font-mono ${getF1Color(l_s2?.isBestOverall, l_s2?.isBestPersonal, !l_s2?.time, l_s2?.isDisallowed)}`}>
+                                <td className={`py-3 px-6 text-right font-mono font-semibold ${getF1Color(l_s2?.isBestOverall, l_s2?.isBestPersonal, !l_s2?.time, l_s2?.isDisallowed)}`}>
                                   {l_s2?.time ? l_s2.time.toFixed(3) : '-'}
                                 </td>
-                                <td className={`py-2 px-4 text-right font-mono ${getF1Color(l_s3?.isBestOverall, l_s3?.isBestPersonal, !l_s3?.time, l_s3?.isDisallowed)}`}>
+                                <td className={`py-3 px-6 text-right font-mono font-semibold ${getF1Color(l_s3?.isBestOverall, l_s3?.isBestPersonal, !l_s3?.time, l_s3?.isDisallowed)}`}>
                                   {l_s3?.time ? l_s3.time.toFixed(3) : '-'}
                                 </td>
-                                <td className="py-2 px-4 space-x-1 flex items-center">
-                                  {lap.isInLap && <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400 uppercase border border-red-200 dark:border-red-800">In Pit</span>}
-                                  {lap.isOutLap && <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400 uppercase border border-blue-200 dark:border-blue-800">Out</span>}
-                                  {lap.isDisallowed && <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300 uppercase border border-gray-300 dark:border-gray-600">Invalid</span>}
+                                <td className="py-3 px-4 space-x-2 flex items-center">
+                                  {lap.isInLap && <span className="px-2 py-0.5 rounded text-[10px] font-black bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400 uppercase border border-red-200 dark:border-red-800">In Pit</span>}
+                                  {lap.isOutLap && <span className="px-2 py-0.5 rounded text-[10px] font-black bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400 uppercase border border-blue-200 dark:border-blue-800">Out</span>}
+                                  {lap.isDisallowed && <span className="px-2 py-0.5 rounded text-[10px] font-black bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-300 uppercase border border-gray-300 dark:border-gray-600">Invalid</span>}
                                 </td>
                               </tr>
                             );
                           })}
                           {driver.allLaps.length === 0 && (
                             <tr>
-                              <td colSpan="6" className="py-6 text-center text-gray-500 dark:text-gray-400">No laps recorded yet.</td>
+                              <td colSpan="6" className="py-6 text-center text-gray-500 dark:text-gray-400 font-medium">No laps recorded yet.</td>
                             </tr>
                           )}
                         </tbody>
