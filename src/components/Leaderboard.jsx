@@ -24,6 +24,7 @@ export function Leaderboard({ participants, laps }) {
       bestTime: bestLap ? bestLap.time : (latestLap ? latestLap.time : null),
       isOverallBest: bestLap ? bestLap.isBestOverall : false,
       isPersonalBest: bestLap ? bestLap.isBestPersonal : false,
+      isBestDisallowed: bestLap ? bestLap.isDisallowed : (latestLap ? latestLap.isDisallowed : false),
       isInLap: latestLap ? latestLap.isInLap : false,
       isOutLap: latestLap ? latestLap.isOutLap : false,
       isFlyingLap: latestLap ? latestLap.isFlyingLap : false,
@@ -47,8 +48,9 @@ export function Leaderboard({ participants, laps }) {
     return minutes > 0 ? `${minutes}:${seconds.padStart(6, '0')}` : seconds;
   }
 
-  function getF1Color(isOverall, isPersonal, isNull) {
+  function getF1Color(isOverall, isPersonal, isNull, isDisallowed) {
     if (isNull) return 'text-gray-400 dark:text-gray-600';
+    if (isDisallowed) return 'text-red-500'; // Red for disallowed times
     if (isOverall) return 'text-[#B200FF]'; // Purple for overall best
     if (isPersonal) return 'text-[#39FF14]'; // Green for personal best
     return 'text-[#FFD700]'; // Yellow for standard / slower times
@@ -96,16 +98,16 @@ export function Leaderboard({ participants, laps }) {
               <td className="p-4 text-center text-gray-600 dark:text-gray-300 font-medium">
                 {driver.lapsCompleted}
               </td>
-              <td className={`p-4 tabular-nums font-mono text-right text-sm font-semibold ${getF1Color(driver.s1?.isBestOverall, driver.s1?.isBestPersonal, !driver.s1?.time)}`}>
+              <td className={`p-4 tabular-nums font-mono text-right text-sm font-semibold ${getF1Color(driver.s1?.isBestOverall, driver.s1?.isBestPersonal, !driver.s1?.time, driver.s1?.isDisallowed)}`}>
                 {driver.s1?.time ? driver.s1.time.toFixed(3) : '-'}
               </td>
-              <td className={`p-4 tabular-nums font-mono text-right text-sm font-semibold ${getF1Color(driver.s2?.isBestOverall, driver.s2?.isBestPersonal, !driver.s2?.time)}`}>
+              <td className={`p-4 tabular-nums font-mono text-right text-sm font-semibold ${getF1Color(driver.s2?.isBestOverall, driver.s2?.isBestPersonal, !driver.s2?.time, driver.s2?.isDisallowed)}`}>
                 {driver.s2?.time ? driver.s2.time.toFixed(3) : '-'}
               </td>
-              <td className={`p-4 tabular-nums font-mono text-right text-sm font-semibold ${getF1Color(driver.s3?.isBestOverall, driver.s3?.isBestPersonal, !driver.s3?.time)}`}>
+              <td className={`p-4 tabular-nums font-mono text-right text-sm font-semibold ${getF1Color(driver.s3?.isBestOverall, driver.s3?.isBestPersonal, !driver.s3?.time, driver.s3?.isDisallowed)}`}>
                 {driver.s3?.time ? driver.s3.time.toFixed(3) : '-'}
               </td>
-              <td className={`p-4 tabular-nums font-mono font-bold text-right text-lg ${getF1Color(driver.isOverallBest, driver.isPersonalBest, !driver.bestTime)}`}>
+              <td className={`p-4 tabular-nums font-mono font-bold text-right text-lg ${getF1Color(driver.isOverallBest, driver.isPersonalBest, !driver.bestTime, driver.isBestDisallowed)}`}>
                 {formatTime(driver.bestTime)}
               </td>
             </tr>
