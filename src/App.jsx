@@ -1,122 +1,67 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import React from 'react';
+import { useLiveTiming } from './hooks/useLiveTiming';
+import { ThemeToggle } from './components/ThemeToggle';
+import { Leaderboard } from './components/Leaderboard';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { session, participants, laps, error, loading } = useLiveTiming();
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="min-h-screen bg-gray-50 dark:bg-racing-dark text-black dark:text-white transition-colors duration-300">
+      {/* Header */}
+      <header className="border-b border-gray-200 dark:border-gray-800 sticky top-0 bg-white/80 dark:bg-racing-darker/80 backdrop-blur-xl z-10 shadow-sm dark:shadow-none">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <div className="flex items-center space-x-6">
+            <h1 className="text-2xl font-black italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-orange-500">
+              A2RL LIVE
+            </h1>
+            {session && (
+              <span className="px-3 py-1 text-xs font-bold rounded-md bg-green-100 text-green-800 dark:bg-[var(--color-racing-green)]/10 dark:text-[var(--color-racing-green)] border border-green-200 dark:border-[var(--color-racing-green)]/20 shadow-[0_0_10px_rgba(57,255,20,0.1)] flex items-center space-x-2">
+                <span className="w-2 h-2 rounded-full bg-green-500 dark:bg-[var(--color-racing-green)] animate-pulse"></span>
+                <span>SESSION: {session}</span>
+              </span>
+            )}
+          </div>
+          <ThemeToggle />
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {error && (
+          <div className="bg-red-50 dark:bg-red-900/10 text-red-600 dark:text-red-400 p-4 rounded-lg mb-6 border border-red-200 dark:border-red-800/30 flex items-center">
+            <svg className="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span><strong>Connection Error:</strong> {error}</span>
+          </div>
+        )}
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        {loading ? (
+          <div className="flex flex-col justify-center items-center h-64 space-y-4">
+            <div className="w-12 h-12 border-4 border-gray-200 dark:border-gray-800 border-t-orange-500 rounded-full animate-spin"></div>
+            <div className="text-gray-500 font-medium animate-pulse">Connecting to Live Timing...</div>
+          </div>
+        ) : (
+          <div className="bg-white dark:bg-racing-darker rounded-2xl shadow-xl border border-gray-200 dark:border-gray-800 overflow-hidden ring-1 ring-black/5 dark:ring-white/5">
+            <div className="p-6 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center bg-gray-50/50 dark:bg-transparent">
+              <h2 className="text-xl font-bold tracking-tight">Live Leaderboard</h2>
+              <div className="flex space-x-6 text-sm font-medium">
+                <span className="flex items-center text-[var(--color-racing-purple)]">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-racing-purple)] mr-2 shadow-[0_0_8px_rgba(178,0,255,0.5)]"></span> 
+                  Personal Best
+                </span>
+                <span className="flex items-center text-[var(--color-racing-green)]">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-racing-green)] mr-2 shadow-[0_0_8px_rgba(57,255,20,0.5)]"></span> 
+                  Overall Best
+                </span>
+              </div>
+            </div>
+            
+            <Leaderboard participants={participants} laps={laps} />
+          </div>
+        )}
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
