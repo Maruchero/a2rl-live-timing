@@ -7,6 +7,7 @@ export function useLiveTiming() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  // Poll Session Info (every 10 seconds)
   useEffect(() => {
     let isMounted = true;
     const fetchSession = async () => {
@@ -24,47 +25,65 @@ export function useLiveTiming() {
     };
 
     fetchSession();
-    const sessionInterval = setInterval(fetchSession, 10000);
+    const sessionInterval = setInterval(fetchSession, 10000000);
     return () => {
       isMounted = false;
       clearInterval(sessionInterval);
     };
   }, []);
 
+  // Poll Participants (every 10000 seconds)
   useEffect(() => {
     if (!session) return;
     let isMounted = true;
 
-    const fetchData = async () => {
+    const fetchParticipants = async () => {
       try {
-        const [partRes, lapsRes] = await Promise.all([
-          fetch(`/api/live/participants/${session}`),
-          fetch(`/api/live/laps/${session}`)
-        ]);
-
-        if (!partRes.ok || !lapsRes.ok) {
-          throw new Error('Failed to fetch timing data');
-        }
-
-        const partData = await partRes.json();
-        const lapsData = await lapsRes.json();
-
+        const res = await fetch(`/api/live/participants/${session}`);
+        if (!res.ok) throw new Error('Failed to fetch participants data');
+        const data = await res.json();
         if (isMounted) {
-          setParticipants(partData.data || []);
-          setLaps(lapsData.data || []);
-          setError(null);
-          setLoading(false);
+          setParticipants(data.data || []);
         }
       } catch (err) {
         if (isMounted) setError(err.message);
       }
     };
 
-    fetchData();
-    const dataInterval = setInterval(fetchData, 2000);
+    fetchParticipants();
+    // 10000 seconds = 10,000,000 milliseconds
+    const partInterval = setInterval(fetchParticipants, 10000000);
     return () => {
       isMounted = false;
-      clearInterval(dataInterval);
+      clearInterval(partInterval);
+    };
+  }, [session]);
+
+  // Poll Laps (every 5 seconds)
+  useEffect(() => {
+    if (!session) return;
+    let isMounted = true;
+
+    const fetchLaps = async () => {
+      try {
+        const res = await fetch(`/api/live/laps/${session}`);
+        if (!res.ok) throw new Error('Failed to fetch laps data');
+        const data = await res.json();
+        if (isMounted) {
+          setLaps(data.data || []);
+          setLoading(false); // Stop loading indicator once laps are loaded
+        }
+      } catch (err) {
+        if (isMounted) setError(err.message);
+      }
+    };
+
+    fetchLaps();
+    // 5 seconds = 5,000 milliseconds
+    const lapsInterval = setInterval(fetchLaps, 5000);
+    return () => {
+      isMounted = false;
+      clearInterval(lapsInterval);
     };
   }, [session]);
 
