@@ -75,16 +75,6 @@ function App() {
                 <h2 className="text-3xl font-black tracking-tight text-gray-900 dark:text-white uppercase">Live Leaderboard</h2>
                 <p className="text-base text-gray-500 dark:text-gray-400 mt-1 font-medium">Click on any car row to expand its full lap history.</p>
               </div>
-              <div className="flex space-x-6 text-sm font-medium">
-                <span className="flex items-center text-[var(--color-racing-purple)]">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-racing-purple)] mr-2 shadow-[0_0_8px_rgba(178,0,255,0.5)]"></span> 
-                  Personal Best
-                </span>
-                <span className="flex items-center text-[var(--color-racing-green)]">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--color-racing-green)] mr-2 shadow-[0_0_8px_rgba(57,255,20,0.5)]"></span> 
-                  Overall Best
-                </span>
-              </div>
             </div>
             
             <Leaderboard participants={participants} laps={laps} />

@@ -71,12 +71,26 @@ export function Leaderboard({ participants, laps }) {
     return minutes > 0 ? `${minutes}:${seconds.padStart(6, '0')}` : seconds;
   }
 
-  function getF1Color(isOverall, isPersonal, isNull, isDisallowed) {
-    if (isNull) return 'text-gray-400 dark:text-gray-600';
-    if (isDisallowed) return 'text-red-500 line-through decoration-red-500/50'; 
-    if (isOverall) return 'text-[#B200FF]'; 
-    if (isPersonal) return 'text-[#39FF14]'; 
-    return 'text-[#FFD700]'; 
+  function TimeDisplay({ time, isOverall, isPersonal, isDisallowed, isTotal = false }) {
+    if (time == null) return <span className="text-gray-300 dark:text-gray-700">-</span>;
+    
+    const formatted = isTotal ? formatTime(time) : time.toFixed(3);
+    
+    // Base styles for the badge
+    let baseClass = "px-2 py-0.5 rounded font-mono tracking-tight inline-block transition-all ";
+    
+    if (isDisallowed) {
+      baseClass += "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 line-through decoration-red-500/50";
+    } else if (isOverall) {
+      baseClass += "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400";
+    } else if (isPersonal) {
+      baseClass += "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400";
+    } else {
+      // Standard time - no background, just normal text
+      baseClass += "text-gray-800 dark:text-gray-200";
+    }
+    
+    return <span className={baseClass}>{formatted}</span>;
   }
 
   if (driverStats.length === 0) {
@@ -123,17 +137,17 @@ export function Leaderboard({ participants, laps }) {
                 <td className="p-4 text-center text-gray-600 dark:text-gray-300 font-bold text-lg">
                   {driver.lapsCompleted}
                 </td>
-                <td className={`p-4 px-6 tabular-nums font-mono text-right text-lg font-bold ${getF1Color(driver.s1?.isBestOverall, driver.s1?.isBestPersonal, !driver.s1?.time, driver.s1?.isDisallowed)}`}>
-                  {driver.s1?.time ? driver.s1.time.toFixed(3) : '-'}
+                <td className="p-4 px-6 text-right text-lg font-bold">
+                  <TimeDisplay time={driver.s1?.time} isOverall={driver.s1?.isBestOverall} isPersonal={driver.s1?.isBestPersonal} isDisallowed={driver.s1?.isDisallowed} />
                 </td>
-                <td className={`p-4 px-6 tabular-nums font-mono text-right text-lg font-bold ${getF1Color(driver.s2?.isBestOverall, driver.s2?.isBestPersonal, !driver.s2?.time, driver.s2?.isDisallowed)}`}>
-                  {driver.s2?.time ? driver.s2.time.toFixed(3) : '-'}
+                <td className="p-4 px-6 text-right text-lg font-bold">
+                  <TimeDisplay time={driver.s2?.time} isOverall={driver.s2?.isBestOverall} isPersonal={driver.s2?.isBestPersonal} isDisallowed={driver.s2?.isDisallowed} />
                 </td>
-                <td className={`p-4 px-6 tabular-nums font-mono text-right text-lg font-bold ${getF1Color(driver.s3?.isBestOverall, driver.s3?.isBestPersonal, !driver.s3?.time, driver.s3?.isDisallowed)}`}>
-                  {driver.s3?.time ? driver.s3.time.toFixed(3) : '-'}
+                <td className="p-4 px-6 text-right text-lg font-bold">
+                  <TimeDisplay time={driver.s3?.time} isOverall={driver.s3?.isBestOverall} isPersonal={driver.s3?.isBestPersonal} isDisallowed={driver.s3?.isDisallowed} />
                 </td>
-                <td className={`p-4 px-8 tabular-nums font-mono font-bold text-right text-2xl tracking-tighter ${getF1Color(driver.isOverallBest, driver.isPersonalBest, !driver.bestTime, driver.isBestDisallowed)}`}>
-                  {formatTime(driver.bestTime)}
+                <td className="p-4 px-8 text-right text-2xl font-bold">
+                  <TimeDisplay time={driver.bestTime} isOverall={driver.isOverallBest} isPersonal={driver.isPersonalBest} isDisallowed={driver.isBestDisallowed} isTotal={true} />
                 </td>
               </tr>
               
@@ -201,17 +215,17 @@ export function Leaderboard({ participants, laps }) {
                             return (
                               <tr key={lap.lapNumber} className="border-b border-gray-100 dark:border-gray-800/30 hover:bg-white dark:hover:bg-gray-800/50 transition-colors">
                                 <td className="py-3 px-4 font-mono font-semibold text-center text-gray-500 dark:text-gray-400">{lap.lapNumber}</td>
-                                <td className={`py-3 px-6 text-right font-mono font-bold text-lg ${getF1Color(lap.isBestOverall, lap.isBestPersonal, !lap.time, lap.isDisallowed)}`}>
-                                  {formatTime(lap.time)}
+                                <td className="py-3 px-6 text-right font-bold text-lg">
+                                  <TimeDisplay time={lap.time} isOverall={lap.isBestOverall} isPersonal={lap.isBestPersonal} isDisallowed={lap.isDisallowed} isTotal={true} />
                                 </td>
-                                <td className={`py-3 px-6 text-right font-mono font-semibold ${getF1Color(l_s1?.isBestOverall, l_s1?.isBestPersonal, !l_s1?.time, l_s1?.isDisallowed)}`}>
-                                  {l_s1?.time ? l_s1.time.toFixed(3) : '-'}
+                                <td className="py-3 px-6 text-right font-semibold">
+                                  <TimeDisplay time={l_s1?.time} isOverall={l_s1?.isBestOverall} isPersonal={l_s1?.isBestPersonal} isDisallowed={l_s1?.isDisallowed} />
                                 </td>
-                                <td className={`py-3 px-6 text-right font-mono font-semibold ${getF1Color(l_s2?.isBestOverall, l_s2?.isBestPersonal, !l_s2?.time, l_s2?.isDisallowed)}`}>
-                                  {l_s2?.time ? l_s2.time.toFixed(3) : '-'}
+                                <td className="py-3 px-6 text-right font-semibold">
+                                  <TimeDisplay time={l_s2?.time} isOverall={l_s2?.isBestOverall} isPersonal={l_s2?.isBestPersonal} isDisallowed={l_s2?.isDisallowed} />
                                 </td>
-                                <td className={`py-3 px-6 text-right font-mono font-semibold ${getF1Color(l_s3?.isBestOverall, l_s3?.isBestPersonal, !l_s3?.time, l_s3?.isDisallowed)}`}>
-                                  {l_s3?.time ? l_s3.time.toFixed(3) : '-'}
+                                <td className="py-3 px-6 text-right font-semibold">
+                                  <TimeDisplay time={l_s3?.time} isOverall={l_s3?.isBestOverall} isPersonal={l_s3?.isBestPersonal} isDisallowed={l_s3?.isDisallowed} />
                                 </td>
                                 <td className="py-3 px-4 space-x-2 flex items-center">
                                   {lap.isInLap && <span className="px-2 py-0.5 rounded text-[10px] font-black bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400 uppercase border border-red-200 dark:border-red-800">In Pit</span>}
