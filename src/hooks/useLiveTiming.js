@@ -45,6 +45,7 @@ export function useLiveTiming() {
         const data = await res.json();
         if (isMounted) {
           setParticipants(data.data || []);
+          setError(null);
         }
       } catch (err) {
         if (isMounted) setError(err.message);
@@ -73,6 +74,7 @@ export function useLiveTiming() {
         if (isMounted) {
           setLaps(data.data || []);
           setLoading(false); // Stop loading indicator once laps are loaded
+          setError(null);
         }
       } catch (err) {
         if (isMounted) setError(err.message);
