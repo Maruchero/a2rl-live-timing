@@ -33,7 +33,6 @@ async function findLatestSession() {
   for (let sid = 2340; sid <= 2405; sid++) {
     const partData = await fetchWithRetry(`${BASE_URL}/live/participants/${sid}`);
     if (partData && partData.data && partData.data.length > 0) {
-      highestValidSid = sid;
       const lapsData = await fetchWithRetry(`${BASE_URL}/live/laps/${sid}`);
       if (lapsData && lapsData.data && lapsData.data.length > 0) {
         const ts = lapsData.data[0].timestamp || "";
@@ -43,7 +42,7 @@ async function findLatestSession() {
         }
       }
     }
-    await sleep(500); // Prevent rate limits
+    await sleep(200); // Prevent rate limits
   }
   return highestValidSid;
 }
@@ -58,8 +57,8 @@ async function main() {
     const sid = await findLatestSession();
     console.log(`[Scanner] Latest active session found: ${sid}`);
     fs.writeFileSync(OUTPUT_FILE, JSON.stringify({ sid }));
-    console.log("[Scanner] Written to public/latest_session.json. Sleeping for 2 hours...");
-    await sleep(7200 * 1000); // 2 hours
+    console.log("[Scanner] Written to public/latest_session.json. Sleeping for 30 minutes...");
+    await sleep(3600 * 500); // 30 minutes
   }
 }
 
