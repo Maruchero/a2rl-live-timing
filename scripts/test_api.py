@@ -2,10 +2,8 @@ import requests
 from requests.auth import HTTPBasicAuth
 import json
 from pathlib import Path
+from config import BASE_URL, USERNAME, PASSWORD
 
-BASE_URL = "https://ptqtimingapi-a2rl-dev.paceteq.net"
-USERNAME = "a2rl_02"
-PASSWORD = "2fJvdtv8PhIB23jbpqgJOHdIWx6e8LkK"
 AUTH = HTTPBasicAuth(USERNAME, PASSWORD)
 HEADERS = {"Accept": "application/json"}
 

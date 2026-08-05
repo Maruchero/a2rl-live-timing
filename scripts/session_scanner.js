@@ -2,11 +2,14 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+import { loadEnv } from 'vite';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const env = loadEnv('', path.join(__dirname, '..'), '');
 
 const BASE_URL = "https://ptqtimingapi-a2rl-dev.paceteq.net";
-const AUTH = "Basic " + Buffer.from("a2rl_02:2fJvdtv8PhIB23jbpqgJOHdIWx6e8LkK").toString("base64");
+const AUTH = "Basic " + Buffer.from(env.API_AUTH_TOKEN || "").toString("base64");
 const HEADERS = { "Accept": "application/json", "Authorization": AUTH };
 const OUTPUT_FILE = path.join(__dirname, "..", "public", "sessions.json");
 

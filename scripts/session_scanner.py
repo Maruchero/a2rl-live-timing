@@ -2,9 +2,7 @@ import requests
 import time
 import json
 import os
-
-BASE_URL = "https://ptqtimingapi-a2rl-dev.paceteq.net"
-AUTH = ("a2rl_02", "2fJvdtv8PhIB23jbpqgJOHdIWx6e8LkK")
+from config import BASE_URL, AUTH
 HEADERS = {"Accept": "application/json"}
 OUTPUT_FILE = os.path.join(os.path.dirname(__file__), "..", "public", "latest_session.json")
 

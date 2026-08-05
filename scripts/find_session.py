@@ -1,8 +1,7 @@
 import requests
 import time
+from config import BASE_URL, AUTH
 
-BASE_URL = "https://ptqtimingapi-a2rl-dev.paceteq.net"
-AUTH = ("a2rl_02", "2fJvdtv8PhIB23jbpqgJOHdIWx6e8LkK")
 HEADERS = {"Accept": "application/json"}
 
 print("Searching for recent session IDs...")

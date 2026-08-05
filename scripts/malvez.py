@@ -6,11 +6,7 @@ from pathlib import Path
 
 import requests
 from requests.auth import HTTPBasicAuth
-
-BASE_URL = "https://ptqtimingapi-a2rl-dev.paceteq.net"
-
-USERNAME = "a2rl_02"
-PASSWORD = "2fJvdtv8PhIB23jbpqgJOHdIWx6e8LkK"
+from config import BASE_URL, USERNAME, PASSWORD
 
 AUTH = HTTPBasicAuth(USERNAME, PASSWORD)
 
