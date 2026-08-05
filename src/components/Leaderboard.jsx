@@ -20,6 +20,24 @@ export function Leaderboard({ participants, laps }) {
     const s2 = latestLap?.sectors?.find(s => s.sectorNumber === 2);
     const s3 = latestLap?.sectors?.find(s => s.sectorNumber === 3);
 
+    // Calculate best sectors for ideal lap (ignoring disallowed laps)
+    let bestS1 = null;
+    let bestS2 = null;
+    let bestS3 = null;
+
+    driverLaps.forEach(lap => {
+      if (lap.isDisallowed) return;
+      const lapS1 = lap.sectors?.find(s => s.sectorNumber === 1)?.time;
+      const lapS2 = lap.sectors?.find(s => s.sectorNumber === 2)?.time;
+      const lapS3 = lap.sectors?.find(s => s.sectorNumber === 3)?.time;
+      
+      if (lapS1 && (!bestS1 || lapS1 < bestS1)) bestS1 = lapS1;
+      if (lapS2 && (!bestS2 || lapS2 < bestS2)) bestS2 = lapS2;
+      if (lapS3 && (!bestS3 || lapS3 < bestS3)) bestS3 = lapS3;
+    });
+
+    const idealLapTime = (bestS1 && bestS2 && bestS3) ? (bestS1 + bestS2 + bestS3) : null;
+
     return {
       ...p,
       allLaps: driverLaps,
@@ -33,6 +51,7 @@ export function Leaderboard({ participants, laps }) {
       isOutLap: latestLap ? latestLap.isOutLap : false,
       isFlyingLap: latestLap ? latestLap.isFlyingLap : false,
       s1, s2, s3,
+      bestS1, bestS2, bestS3, idealLapTime,
       driverName: p.drivers && p.drivers.length > 0 ? p.drivers[0].name : p.name
     };
   });
@@ -123,8 +142,44 @@ export function Leaderboard({ participants, laps }) {
                 <tr className="bg-gray-100 dark:bg-black/20 border-b border-gray-200 dark:border-gray-800 shadow-inner">
                   <td colSpan="8" className="p-0">
                     <div className="px-8 py-5 overflow-x-auto">
-                      <div className="flex items-center justify-between mb-4">
-                        <h4 className="text-sm font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest">Lap History — {driver.driverName}</h4>
+                      {driver.idealLapTime && (
+                        <div className="mb-6">
+                          <h4 className="text-sm font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-3">Ideal Lap</h4>
+                          <table className="w-full text-base text-left">
+                            <thead>
+                              <tr className="text-gray-400 dark:text-gray-500 border-b border-gray-200 dark:border-gray-700/50 uppercase tracking-wider text-xs font-bold">
+                                <th className="py-2 px-4 w-16 text-center"></th>
+                                <th className="py-2 px-6 text-right w-32">Time</th>
+                                <th className="py-2 px-6 text-right w-32">S1</th>
+                                <th className="py-2 px-6 text-right w-32">S2</th>
+                                <th className="py-2 px-6 text-right w-32">S3</th>
+                                <th className="py-2 px-4 w-32"></th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td className="py-3 px-4 text-center"></td>
+                                <td className="py-3 px-6 text-right font-mono font-bold text-lg text-gray-900 dark:text-white">
+                                  {formatTime(driver.idealLapTime)}
+                                </td>
+                                <td className="py-3 px-6 text-right font-mono font-semibold text-gray-700 dark:text-gray-300">
+                                  {driver.bestS1 ? driver.bestS1.toFixed(3) : '-'}
+                                </td>
+                                <td className="py-3 px-6 text-right font-mono font-semibold text-gray-700 dark:text-gray-300">
+                                  {driver.bestS2 ? driver.bestS2.toFixed(3) : '-'}
+                                </td>
+                                <td className="py-3 px-6 text-right font-mono font-semibold text-gray-700 dark:text-gray-300">
+                                  {driver.bestS3 ? driver.bestS3.toFixed(3) : '-'}
+                                </td>
+                                <td className="py-3 px-4"></td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                      
+                      <div className="flex items-center justify-between mb-4 mt-8">
+                        <h4 className="text-sm font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest">Lap History</h4>
                       </div>
                       <table className="w-full text-base text-left">
                         <thead>
