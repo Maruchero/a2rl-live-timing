@@ -13,7 +13,8 @@ export default async function handler(req, res) {
       headers: {
         "Accept": "application/json",
         "Authorization": AUTH
-      }
+      },
+      cache: "no-store"
     });
 
     const data = await response.text();
@@ -24,8 +25,13 @@ export default async function handler(req, res) {
       res.setHeader('Content-Type', contentType);
     }
     
+    // Aggressively prevent Vercel CDN and browser from caching the live timing data
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate, max-age=0');
+    res.setHeader('Pragma', 'no-cache');
+    res.setHeader('Expires', '0');
+    
     // Send the proxied response back to the client
-    res.status(response.status).send(data);
+    res.status(response.status === 304 ? 200 : response.status).send(data);
   } catch (error) {
     console.error("Proxy error:", error);
     res.status(500).json({ error: "Failed to proxy request" });
