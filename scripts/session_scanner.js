@@ -61,15 +61,32 @@ async function findAllSessions() {
   return validSessions;
 }
 
-async function main() {
+async function runScan() {
   fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
+  const sessions = await findAllSessions();
+  console.log(`[Scanner] Total active sessions found: ${sessions.length}`);
+  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(sessions, null, 2));
+  console.log("[Scanner] Written to public/sessions.json.");
+}
 
+async function main() {
   while (true) {
-    const sessions = await findAllSessions();
-    console.log(`[Scanner] Total active sessions found: ${sessions.length}`);
-    fs.writeFileSync(OUTPUT_FILE, JSON.stringify(sessions, null, 2));
-    console.log("[Scanner] Written to public/sessions.json. Sleeping for 30 minutes...");
-    await sleep(2600 * 500); // 30 minutes
+    await runScan();
+    
+    const now = new Date();
+    let nextRun = new Date(now);
+    
+    if (now.getMinutes() < 5) {
+      nextRun.setMinutes(5, 0, 0);
+    } else if (now.getMinutes() < 35) {
+      nextRun.setMinutes(35, 0, 0);
+    } else {
+      nextRun.setHours(now.getHours() + 1, 5, 0, 0);
+    }
+    
+    const delay = nextRun.getTime() - Date.now();
+    console.log(`[Scanner] Sleeping until ${nextRun.toLocaleTimeString()}...`);
+    await sleep(delay);
   }
 }
 
