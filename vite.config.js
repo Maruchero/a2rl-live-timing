@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
       host: '0.0.0.0', // Expose to outside container
       proxy: {
         '/api': {
-          target: 'https://ptqtimingapi-a2rl-dev.paceteq.net',
+          target: env.API_BASE_URL || 'https://ptqtimingapi-a2rl-dev.paceteq.net',
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, ''),
           // Inject Basic Auth from environment variables

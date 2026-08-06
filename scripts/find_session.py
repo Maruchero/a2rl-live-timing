@@ -26,7 +26,7 @@ for sid in range(2340, 2400):
                         timestamp = laps_data[0].get('timestamp', 'Unknown')
                         print(f"    -> Date/Time of first lap: {timestamp}")
                         
-                        if "2026-08-05" in timestamp:
+                        if "2026-08-06" in timestamp:
                             print("    -> *** THIS IS TODAY'S SESSION! ***")
                     else:
                         print("    -> No laps data yet.")
@@ -38,6 +38,6 @@ for sid in range(2340, 2400):
         print(f"Error on {sid}: {e}")
     
     # 0.5s delay to avoid 429 rate limit
-    time.sleep(0.5)
+    time.sleep(0.2)
 
 print("\nSearch complete.")

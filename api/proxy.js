@@ -1,5 +1,5 @@
 export default async function handler(req, res) {
-  const BASE_URL = "https://ptqtimingapi-a2rl-dev.paceteq.net";
+  const BASE_URL = process.env.API_BASE_URL || "";
   const AUTH_TOKEN = process.env.API_AUTH_TOKEN || "";
   const AUTH = "Basic " + Buffer.from(AUTH_TOKEN).toString("base64");
 
