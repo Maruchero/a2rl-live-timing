@@ -22,7 +22,7 @@ export default async function handler(req, res) {
   
   const fs = await import('fs');
   const path = await import('path');
-  const OUTPUT_FILE = path.join(process.cwd(), "public", "sessions.json");
+  const OUTPUT_FILE = path.join("..", "public", "sessions.json");
   
   let existingSessions = [];
   try {
