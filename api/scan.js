@@ -102,9 +102,9 @@ export default async function handler(req, res) {
     // Sort by session id or first lap timestamp as needed
     const mergedSessions = Array.from(allSessionsMap.values());
     try {
-      if (!fs.existsSync(path.dirname(OUTPUT_FILE))) {
-        fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
-      }
+      // if (!fs.existsSync(path.dirname(OUTPUT_FILE))) {
+      //   fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
+      // }
       fs.writeFileSync(OUTPUT_FILE, JSON.stringify(mergedSessions, null, 2));
     } catch (e) {
       console.error("Could not write sessions file", e);
