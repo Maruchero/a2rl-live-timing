@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   try {
     const { blobs } = await list({ prefix: 'sessions.json' });
     if (blobs.length > 0) {
-      const response = await fetch(blobs[0].url);
+      const response = await fetch(blobs[0].downloadUrl);
       const sessions = await response.json();
       return res.status(200).json(sessions);
     }

@@ -26,7 +26,7 @@ export default async function handler(req, res) {
   try {
     const { blobs } = await list({ prefix: 'sessions.json' });
     if (blobs.length > 0) {
-      const response = await fetch(blobs[0].url);
+      const response = await fetch(blobs[0].downloadUrl);
       existingSessions = await response.json();
     }
   } catch (e) {
@@ -103,7 +103,7 @@ export default async function handler(req, res) {
     const mergedSessions = Array.from(allSessionsMap.values());
     try {
       await put('sessions.json', JSON.stringify(mergedSessions, null, 2), { 
-        access: 'public', 
+        access: 'private', 
         addRandomSuffix: false 
       });
     } catch (e) {
