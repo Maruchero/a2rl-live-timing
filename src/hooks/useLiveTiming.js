@@ -13,7 +13,7 @@ export function useLiveTiming() {
     let isMounted = true;
     const fetchSession = async () => {
       try {
-        const res = await fetch('/sessions.json');
+        const res = await fetch('/api/sessions');
         if (!res.ok) throw new Error('Failed to fetch sessions');
         const data = await res.json();
         if (isMounted) {

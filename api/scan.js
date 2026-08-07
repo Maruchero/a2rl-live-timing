@@ -1,3 +1,5 @@
+import { list, put } from '@vercel/blob';
+
 export default async function handler(req, res) {
   const BASE_URL = process.env.API_BASE_URL || "";
   const AUTH_TOKEN = process.env.API_AUTH_TOKEN || "";
@@ -20,17 +22,15 @@ export default async function handler(req, res) {
   
   let validSessions = [];
   
-  const fs = await import('fs');
-  const path = await import('path');
-  const OUTPUT_FILE = path.join("..", "public", "sessions.json");
-  
   let existingSessions = [];
   try {
-    if (fs.existsSync(OUTPUT_FILE)) {
-      existingSessions = JSON.parse(fs.readFileSync(OUTPUT_FILE, 'utf8'));
+    const { blobs } = await list({ prefix: 'sessions.json' });
+    if (blobs.length > 0) {
+      const response = await fetch(blobs[0].url);
+      existingSessions = await response.json();
     }
   } catch (e) {
-    console.error("Could not read existing sessions", e);
+    console.error("Could not read existing sessions from Blob", e);
   }
 
   // To avoid redundant scanning, you might want to skip IDs you already found.
@@ -102,12 +102,12 @@ export default async function handler(req, res) {
     // Sort by session id or first lap timestamp as needed
     const mergedSessions = Array.from(allSessionsMap.values());
     try {
-      // if (!fs.existsSync(path.dirname(OUTPUT_FILE))) {
-      //   fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
-      // }
-      fs.writeFileSync(OUTPUT_FILE, JSON.stringify(mergedSessions, null, 2));
+      await put('sessions.json', JSON.stringify(mergedSessions, null, 2), { 
+        access: 'public', 
+        addRandomSuffix: false 
+      });
     } catch (e) {
-      console.error("Could not write sessions file", e);
+      console.error("Could not write sessions to Blob", e);
     }
   }
 
