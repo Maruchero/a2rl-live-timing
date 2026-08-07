@@ -12,8 +12,38 @@ export default async function handler(req, res) {
     return res.status(200).json({ status: 'ignored', message: 'Scan already in progress' });
   }
 
-  global.isScanning = true;
   const startSid = parseInt(req.query.startSid || '2340', 10);
+  
+  // Enforce global 15-minute timeout when a new scan starts
+  if (startSid === 2340) {
+    try {
+      const metaResult = await get('scan_metadata.json', { access: 'private' });
+      if (metaResult) {
+        const metaText = await new Response(metaResult.stream).text();
+        const meta = JSON.parse(metaText);
+        const FIFTEEN_MINUTES = 15 * 60 * 1000;
+        if (Date.now() - meta.timestamp < FIFTEEN_MINUTES) {
+          console.log("[Scanner] Global timeout active (last scan was recent). Scan skipped.");
+          return res.status(200).json({ status: 'ignored', message: 'Scan performed recently' });
+        }
+      }
+    } catch (e) {
+      // File might not exist yet, proceed with scan
+    }
+    
+    // Write new metadata timestamp to lock out other clients
+    try {
+      await put('scan_metadata.json', JSON.stringify({ timestamp: Date.now() }), {
+        access: 'private',
+        allowOverwrite: true,
+        addRandomSuffix: false
+      });
+    } catch (e) {
+      console.error("Could not write scan_metadata.json", e);
+    }
+  }
+
+  global.isScanning = true;
   console.log("[Scanner] Starting scan chunk from sid", startSid);
   
   const startTime = Date.now();
