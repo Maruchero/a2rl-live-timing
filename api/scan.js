@@ -1,4 +1,4 @@
-import { list, put } from '@vercel/blob';
+import { get, put } from '@vercel/blob';
 
 export default async function handler(req, res) {
   const BASE_URL = process.env.API_BASE_URL || "";
@@ -24,10 +24,10 @@ export default async function handler(req, res) {
   
   let existingSessions = [];
   try {
-    const { blobs } = await list({ prefix: 'sessions.json' });
-    if (blobs.length > 0) {
-      const response = await fetch(blobs[0].downloadUrl);
-      existingSessions = await response.json();
+    const result = await get('sessions.json', { access: 'private' });
+    if (result) {
+      const text = await new Response(result.stream).text();
+      existingSessions = JSON.parse(text);
     }
   } catch (e) {
     console.error("Could not read existing sessions from Blob", e);
