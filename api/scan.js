@@ -12,28 +12,48 @@ export default async function handler(req, res) {
     return res.status(200).json({ status: 'ignored', message: 'Scan already in progress' });
   }
 
-  const startSid = parseInt(req.query.startSid || '2340', 10);
+  let startSid = parseInt(req.query.startSid || '2340', 10);
   
-  // Enforce global 15-minute timeout when a new scan starts
+  // Enforce global 15-minute timeout or handle scan takeovers
   if (startSid === 2340) {
+    let meta = null;
     try {
       const metaResult = await get('scan_metadata.json', { access: 'private' });
       if (metaResult) {
-        const metaText = await new Response(metaResult.stream).text();
-        const meta = JSON.parse(metaText);
-        const FIFTEEN_MINUTES = 15 * 60 * 1000;
-        if (Date.now() - meta.timestamp < FIFTEEN_MINUTES) {
-          console.log("[Scanner] Global timeout active (last scan was recent). Scan skipped.");
-          return res.status(200).json({ status: 'ignored', message: 'Scan performed recently' });
-        }
+        meta = JSON.parse(await new Response(metaResult.stream).text());
       }
     } catch (e) {
       // File might not exist yet, proceed with scan
     }
     
+    if (meta) {
+      const age = Date.now() - meta.timestamp;
+      
+      if (meta.status === 'done' && age < 15 * 60 * 1000) {
+        console.log("[Scanner] Global timeout active (last scan was recent). Scan skipped.");
+        return res.status(200).json({ status: 'ignored', message: 'Scan performed recently' });
+      }
+      
+      if (meta.status === 'partial') {
+        if (age < 30000) {
+          // It has been less than 30 seconds since the last chunk. Someone is actively scanning.
+          console.log("[Scanner] Another client is actively scanning. Scan skipped.");
+          return res.status(200).json({ status: 'ignored', message: 'Scan already in progress' });
+        } else {
+          // More than 30 seconds means the previous client dropped off! Take over.
+          console.log(`[Scanner] Previous client abandoned scan. Taking over from ${meta.nextSid}.`);
+          startSid = meta.nextSid;
+        }
+      }
+    }
+    
     // Write new metadata timestamp to lock out other clients
     try {
-      await put('scan_metadata.json', JSON.stringify({ timestamp: Date.now() }), {
+      await put('scan_metadata.json', JSON.stringify({ 
+        timestamp: Date.now(),
+        nextSid: startSid,
+        status: 'partial'
+      }), {
         access: 'private',
         allowOverwrite: true,
         addRandomSuffix: false
@@ -147,6 +167,21 @@ export default async function handler(req, res) {
   const scanStatus = finished ? 'done' : 'partial';
   const nextSid = finished ? null : currentSid + 1;
   console.log(`[Scanner] Finished chunk. Status: ${scanStatus}, Next SID: ${nextSid}, Found: ${validSessions.length}`);
+
+  // Write updated metadata for the NEXT chunk
+  try {
+    await put('scan_metadata.json', JSON.stringify({ 
+      timestamp: Date.now(),
+      nextSid: nextSid,
+      status: scanStatus
+    }), {
+      access: 'private',
+      allowOverwrite: true,
+      addRandomSuffix: false
+    });
+  } catch (e) {
+    console.error("Could not write scan_metadata.json", e);
+  }
   
   return res.status(200).json({
     status: scanStatus,
