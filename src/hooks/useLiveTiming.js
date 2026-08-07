@@ -143,8 +143,8 @@ export function useLiveTiming() {
     };
 
     fetchLaps();
-    // 5 seconds = 5,000 milliseconds
-    const lapsInterval = setInterval(fetchLaps, 5000);
+    // 30 seconds = 30,000 milliseconds
+    const lapsInterval = setInterval(fetchLaps, 30000);
     return () => {
       isMounted = false;
       clearInterval(lapsInterval);
