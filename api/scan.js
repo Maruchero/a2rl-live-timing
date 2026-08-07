@@ -104,7 +104,8 @@ export default async function handler(req, res) {
     try {
       await put('sessions.json', JSON.stringify(mergedSessions, null, 2), { 
         access: 'private', 
-        addRandomSuffix: false 
+        addRandomSuffix: false,
+        allowOverwrite: true
       });
     } catch (e) {
       console.error("Could not write sessions to Blob", e);
