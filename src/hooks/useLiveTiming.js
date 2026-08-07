@@ -28,10 +28,45 @@ export function useLiveTiming() {
     };
 
     fetchSession();
-    const sessionInterval = setInterval(fetchSession, 10000000);
+    const sessionInterval = setInterval(fetchSession, 10000); // fixed the 10000000ms delay to 10s based on comment
     return () => {
       isMounted = false;
       clearInterval(sessionInterval);
+    };
+  }, []);
+
+  // Trigger Background Session Scan
+  useEffect(() => {
+    let active = true;
+    const triggerScan = async (startSid = 2340) => {
+      if (!active) return;
+      try {
+        const res = await fetch(`/api/scan?startSid=${startSid}`);
+        const data = await res.json();
+        
+        // If scan was partial, trigger another request for the next chunk
+        if (data.status === 'partial' && data.nextSid) {
+          setTimeout(() => {
+            if (active) triggerScan(data.nextSid);
+          }, 1000); // 1-second delay between requests to be polite
+        }
+      } catch (err) {
+        console.error("Scanner error:", err);
+      }
+    };
+    
+    // Start initial scan
+    triggerScan();
+    
+    // Set up a recurring scan every 15 minutes (900000 ms) for testing
+    // TODO: To roll this back to twice a day, change 900000 to 43200000 (12 hours)
+    const recurringScanInterval = setInterval(() => {
+      if (active) triggerScan();
+    }, 900000);
+    
+    return () => {
+      active = false;
+      clearInterval(recurringScanInterval);
     };
   }, []);
 
